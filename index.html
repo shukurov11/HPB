@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Birthday | Akajonim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-glow: #00d2ff;
+            --secondary-glow: #3a7bd5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: #020205; 
+            color: #fff; 
+            overflow-x: hidden; 
+            min-height: 100vh; 
+            font-family: 'Poppins', sans-serif;
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Particles */
+        #particles-js {
+            position: fixed; width: 100%; height: 100%; z-index: -1;
+        }
+
+        /* Overlay */
+        #overlay {
+            position: fixed; inset: 0; background: #000;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; transition: 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        .enter-btn {
+            font-family: 'Orbitron', sans-serif;
+            padding: 18px 50px; font-size: 1rem; background: none;
+            color: #fff; border: 1px solid var(--primary-glow);
+            border-radius: 5px; cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+            transition: 0.4s;
+        }
+
+        .enter-btn:hover { background: var(--primary-glow); color: #000; box-shadow: 0 0 40px var(--primary-glow); }
+
+        /* Card System */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px; border-radius: 25px; text-align: center;
+            width: 90%; max-width: 500px;
+            transform-style: preserve-3d;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            opacity: 0; transform: scale(0.8) translateY(20px);
+            transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 20px;
+        }
+
+        .card.active { opacity: 1; transform: scale(1) translateY(0); }
+
+        .profile-img {
+            width: 120px; height: 120px; border-radius: 50%;
+            margin-bottom: 25px; border: 3px solid var(--primary-glow);
+            box-shadow: 0 0 20px var(--primary-glow);
+            object-fit: cover;
+        }
+
+        h1 { 
+            font-family: 'Orbitron', sans-serif; font-size: clamp(1.2rem, 5vw, 1.8rem); 
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--primary-glow));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        #type-text { 
+            font-size: 1rem; line-height: 1.6; color: #ddd; 
+            min-height: 120px; /* Joyni saqlab turish uchun */
+            word-wrap: break-word;
+        }
+
+        /* Hidden Player */
+        #music-wrap { position: absolute; opacity: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div id="overlay">
+        <button class="enter-btn" onclick="initExperience()">SYSTEM START</button>
+    </div>
+
+    <div class="card" id="mainCard">
+        <img src="akam.png" alt="Aka" class="profile-img">
+        <h1>HAPPY BIRTHDAY BRO</h1>
+        <div id="type-text"></div>
+    </div>
+
+    <div id="music-wrap">
+        <div id="player"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // 1. YouTube Player API loading
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0', width: '0',
+                videoId: '-5TiD9am4gg',
+                playerVars: { 'start': 25, 'autoplay': 0, 'controls': 0 },
+                events: { 'onReady': onPlayerReady }
+            });
+        }
+
+        function onPlayerReady(event) {
+            console.log("Musiqa tayyor");
+        }
+
+        // 2. Start Function
+        function initExperience() {
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+                document.getElementById('mainCard').classList.add('active');
+                
+                // Majburiy Play
+                if(player) player.playVideo();
+                
+                startTyping();
+            }, 1000);
+        }
+
+        // 3. Typing Animation
+        function startTyping() {
+            const text = "17 yosh muborak, akajon! 🎉 Bu yil hayotingizdagi eng unutilmas va omadli yil bo‘lsin. Oldingizga qo‘ygan barcha maqsadlaringizga yeting. Har doim omad sizga yor bo‘lsin! 💪🎂";
+            let i = 0;
+            const container = document.getElementById("type-text");
+            container.innerHTML = ""; 
+
+            function typeWriter() {
+                if (i < text.length) {
+                    container.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 40);
+                }
+            }
+            typeWriter();
+        }
+
+        // 4. Particles background
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 50 },
+                size: { value: 2 },
+                line_linked: { enable: true, opacity: 0.1 },
+                move: { speed: 1.5 }
+            }
+        });
+
+        // 5. Card 3D effect
+        const card = document.querySelector('.card');
+        document.addEventListener('mousemove', e => {
+            let xAxis = (window.innerWidth / 2 - e.clientX) / 30;
+            let yAxis = (window.innerHeight / 2 - e.clientY) / 30;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    </script>
+</body>
+</html>
